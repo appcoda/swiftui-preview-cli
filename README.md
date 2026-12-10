@@ -43,6 +43,8 @@ To upgrade later (keeps your existing Xcode `--always` approval intact):
 brew upgrade swiftui-preview-cli
 ```
 
+Looking for the full step-by-step setup guide with sample prompts and output screenshots for the `swiftui-preview` skill? See **[doc/INSTALL.md](doc/INSTALL.md)**.
+
 ## Build Locally (With Your Own Apple Certificate)
 
 ```bash
