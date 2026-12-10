@@ -74,20 +74,20 @@ tar -C "$DIST" -czf "$TARBALL" swiftui-preview-cli
 SHA256="$(shasum -a 256 "$TARBALL" | awk '{print $1}')"
 echo "$SHA256  $TARBALL_NAME" > "$DIST/${TARBALL_NAME}.sha256"
 
-echo "[5/5] Generating Homebrew Formula..."
+echo "[5/5] Generating Homebrew Cask..."
 TARBALL_URL="https://github.com/${GITHUB_REPO}/releases/download/${TAG}/${TARBALL_NAME}"
 sed \
   -e "s|__VERSION__|${VERSION}|g" \
   -e "s|__URL__|${TARBALL_URL}|g" \
   -e "s|__SHA256__|${SHA256}|g" \
   -e "s|__HOMEPAGE__|https://github.com/${GITHUB_REPO}|g" \
-  "$ROOT/Formula/swiftui-preview-cli.rb.template" > "$DIST/swiftui-preview-cli.rb"
+  "$ROOT/Casks/swiftui-preview-cli.rb.template" > "$DIST/swiftui-preview-cli.rb"
 
 echo ""
 echo "Release artifacts ready in $DIST:"
 echo "  Tarball:  $TARBALL"
 echo "  SHA256:   $SHA256"
-echo "  Formula:  $DIST/swiftui-preview-cli.rb"
+echo "  Cask:     $DIST/swiftui-preview-cli.rb"
 
 if [[ "$PUBLISH" == "1" ]]; then
   gh release create "$TAG" "$TARBALL" "$DIST/${TARBALL_NAME}.sha256" \
@@ -98,5 +98,5 @@ else
   echo ""
   echo "Next steps to publish:"
   echo "  1) gh release create $TAG '$TARBALL' '$DIST/${TARBALL_NAME}.sha256' --repo '$GITHUB_REPO' --title 'swiftui-preview-cli $TAG'"
-  echo "  2) Copy $DIST/swiftui-preview-cli.rb into your homebrew-tap repo's Formula/ folder and push."
+  echo "  2) Copy $DIST/swiftui-preview-cli.rb into your homebrew-tap repo's Casks/ folder and push."
 fi
